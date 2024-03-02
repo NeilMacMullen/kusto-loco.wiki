@@ -18,6 +18,8 @@ Table are effectively immutable and this is enforced by the engine.   It is poss
 
 The KustoQueryContext is NOT immutable.  (The clue is in the name!) The context holds the current set of tables and other state against which multiple queries may be issued.  The context allows tables to be added, removed, copied etc but this may _only_ occur between queries.  KustoQueryContext does _not_ enforce any thread-safety; it's assumed that client code will always pipeline table manipulation and query issuance correctly.
 
+In the particular case of lazy-loaded tables, it is up to the loader to ensure it does not attempt to add tables simultaneously from multiple threads
+
 ## KustoQueryResult
 
 The query result is immutable and is effectively a table along with other information.  (In fact it's possible to materialize a QueryResult back into a context as a named table.)
