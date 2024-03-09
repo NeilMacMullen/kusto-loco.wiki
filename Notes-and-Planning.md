@@ -19,6 +19,7 @@ Dependency tree
 - Minimal
  - 
  
- Article on packaging source-gen attributes..  https://andrewlock.net/creating-a-source-generator-part-8-solving-the-source-generator-marker-attribute-problem-part2/
+
+[Article on packaging source-gen attributes](https://andrewlock.net/creating-a-source-generator-part-8-solving-the-source-generator-marker-attribute-problem-part2)
 
  
