@@ -1,5 +1,6 @@
 
 
+
 Nuget organisation...
 
 - All
@@ -23,3 +24,5 @@ Dependency tree
 [Article on packaging source-gen attributes](https://andrewlock.net/creating-a-source-generator-part-8-solving-the-source-generator-marker-attribute-problem-part2)
 
  
+TODO
+ - figure out whether we are using ImmutableArray or IReadOnlyCollection
