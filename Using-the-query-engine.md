@@ -16,6 +16,7 @@ var table = CsvLoader.LoadTable(path,"mytable");
 var context = KustoQueryCOntext.FromTables(table);
 var result =  context.RunQuery("mytable | summarize count() by Name | render piechart");
 var counts = result.DeserializeTo<MyNameCount>();
+var dataTable = result.ToDataTable();
 var html = KustoResultRenderer.RenderToHtml(result);
 ``` 
 
