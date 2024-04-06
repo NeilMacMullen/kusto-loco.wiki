@@ -20,10 +20,10 @@ products | where Category=='PC' | join reviews on ProductId | summarize Rating=a
 Setting up a query context is simple:
 
 ```CSharp
-  var context = new KustoQueryContext();
- // load your data into a set of records/POCOs
- context.AddTableFromVolatileData("products", myProductData);
- context.AddTableFromVolatileData("reviews", myReviewData);
+// load your data into a set of records/POCOs
+var context = new KustoQueryContext()
+                  .CopyDataIntoTable("products", productRows)
+                  .CopyDataIntoTable("reviews",  reviewRows);
 
 ```
 
@@ -47,6 +47,14 @@ CsvLoader.Save(path,result);
 // You can even  create VegaLite HTML charts using the 'render' command
 var htmlString = KustoResultRenderer.RenderToHtml(result);
 webview.NavigateToString(htmlString);
+
+//display the results as a pretty Spectre.Console table
+var table = new Table();
+foreach (var column in results.ColumnDefinitions()) 
+    table.AddColumn(column.Name);
+foreach (var row in results.EnumerateRows())
+    table.AddRow(row.Select(cell=>$"{cell}"));
+AnsiConsole.Write(table);
 
 
 ```
