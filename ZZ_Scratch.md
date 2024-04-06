@@ -29,13 +29,13 @@ var context = new KustoQueryContext()
 
 
 
-Results of queries can be transformed into a variety of forms
+result of queries can be transformed into a variety of forms
 
 ```CSharp
-var results = await context.RunQuery(queryString);
+var result = await context.RunQuery(queryString);
 
 // create a datatable to dump into a datagrid
-var datatable = results.ToDataTable();
+var datatable = result.ToDataTable();
 
 // If you know the shape of the result you can deserialize to DTOs
 // Eg "products | summarize High=max(Price),Low=min(Price) by Category"
@@ -44,19 +44,26 @@ var priceRanges = result.DeserializeTo<CategoryPriceRange>();
 // Save to file (csv/json/parquet)
 CsvLoader.Save(path,result);
 
-// You can even  create VegaLite HTML charts using the 'render' command
-var htmlString = KustoResultRenderer.RenderToHtml(result);
-webview.NavigateToString(htmlString);
 
-//display the results as a pretty Spectre.Console table
+
+//display the result as a pretty Spectre.Console table
 var table = new Table();
-foreach (var column in results.ColumnDefinitions()) 
+foreach (var column in result.ColumnDefinitions()) 
     table.AddColumn(column.Name);
-foreach (var row in results.EnumerateRows())
+foreach (var row in result.EnumerateRows())
     table.AddRow(row.Select(cell=>$"{cell}"));
 AnsiConsole.Write(table);
 
 
 ```
 
+You can even  create VegaLite HTML charts using the 'render' command
+
+```CSharp
+
+var query = "products | summarize count() by Category | render piechart with (title='Category counts')
+var result = await context.RunQuery(query);
+var htmlString = KustoResultRenderer.RenderToHtml(result);
+webview.NavigateToString(htmlString);
+```
 
