@@ -13,15 +13,19 @@ products | extend PriceTier=bin(Price,500) | summarize count() by Category,Price
 
 products | where LaunchDate > date(1 jan 2023)
 
+products | where Category=='PC' | join reviews on ProductId | summarize Rating=avg(Score) by ProductId | order by Rating
+
 ```
 
 Setting up a query context is simple:
 
 ```CSharp
   var context = new KustoQueryContext();
- // load your data into a set of records/POCOs...return
+ // load your data into a set of records/POCOs
  context.AddTableFromVolatileData("products", myProductData);
- ``
+ context.AddTableFromVolatileData("reviews", myReviewData);
+
+```
 
 
 
@@ -40,11 +44,9 @@ var priceRanges = result.DeserializeTo<CategoryPriceRange>();
 // Save to file (csv/json/parquet)
 CsvLoader.Save(path,result);
 
-var json = 
 // You can even  create VegaLite HTML charts using the 'render' command
 var htmlString = KustoResultRenderer.RenderToHtml(result);
 webview.NavigateToString(htmlString);
-
 
 
 ```
