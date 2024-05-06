@@ -69,8 +69,32 @@ IReadOnlyCollection<MyMutableThing> myMutableThings = ... create a set of MyMuta
 var context = new KustoQueryContext()
                 .WrapDataIntoTable("things",myThings)
                 .CopyDataIntoTable("things2,myMutableThings);
-
-
 ```
+
+# Working with query results
+
+Query results are encapsulated by a KustoQueryResult object.  If the query fails (for example because of invalid syntax), the `Error` property will be non-blank and the results table will be empty.  It is therefore always safe to render a KustoQueryResult since in case of an error an empty table or chart should be produced.
+
+## Rendering to a DataTable
+
+The core library natively supports rendering to a System.Data.DataTable.  This can be used to populate a WPF DataGrid...
+```CSharp
+var result = await context.RunQuery(....);
+var dataTable = result.ToDataTable(maxRowsToDisplay);
+myDataGrid.ItemsSource = dataTable.DefaultView;
+```
+## Rendering to HTML (Charts)
+
+The KustoLoco.Rendering library can be used to render results to html and display them in a WPF [WebView](https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf) control.
+  
+```CSharp
+var result = await context.RunQuery(....);
+var html = KustoResultRenderer.RenderToHtml(result);
+webview.NavigateToString(html);
+```
+The default behaviour is to:
+- render the error message if the query failed
+- render the result as an html table if the query was successful but does not include a `render` operator
+- render the result as a Vega chart if the `render` operator was used
 
 
