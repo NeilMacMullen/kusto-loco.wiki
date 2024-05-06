@@ -15,7 +15,11 @@ Data can be saved using the *.save* command.
 
 # Workspaces
 
-A *workspace* contains the contents of the command window as well any settings.  By default, when creating a new workspace, the working path (for loading and saving) will be set to the folder that contains the workspace file.  Note that reloading a workspace does NOT automatically re-run the commands in the command window.
+A *workspace* contains the contents of the command window as well any settings. Note that reloading a workspace does NOT automatically re-run the commands in the command window. 
+
+Workspaces allow related files to be placed together via the *kusto.datapath* setting; when loading and saving files, if the provided path is not fully rooted then it will be treated as relative to this value.  For example, `.set kusto.datapath "c:\mydata;c:\common"` will mean that if `.load data.csv` is executed, the folders *mydata* and *common* will be searched.
+
+By default, when creating a new workspace, **kusto.datapath** will be set to the folder that contains the workspace file.  
 
 # Commands
 
@@ -32,6 +36,46 @@ loads data files into tables.  The type of file is inferred from the suffix of t
 ## .save  
 
 saves the last query result to a file.   The type of file is inferred from the suffix of the file.
+
+## .listtables
+
+lists all tables in the context
+
+## .formats
+
+lists supported file formats for the load/save commands
+
+## .mat
+
+pushes the last query result back into the context as a new table.  
+
+## .synonym 
+
+creates an alias for a table
+
+## .set
+
+sets a variable in the current workspace
+
+## .settings
+
+lists all settings for the current workspace
+
+# settings
+
+Workspace settings are used to express persistent preferences for lokql operations.  Note that setting names are case-insensitive. Setting values may be interpreted as strings, numbers or boolean flags.  For boolean flags, acceptable values are *true,false,yes,no,on,off,1,0*.  For example `.set csv.trimCells no`
+
+- kusto.datapath specifies a set of folders that will be searched when loading data files.  A semi-colon is used to separated multiple entries.  The first folder in the list is used when saving files.
+
+- csv.trimcells causes the values of cells in a CSV/TSV file to have leading/trailing whitespace removed when inserted into a table.  The default values is true.
+
+- csv.inferColumnTypes causes lokqldx to attempt to infer the "type" of columns based on the contents of the cells.  This is necessary because CSV files are "just text".  Type-inference is usually desirable but can go wrong when dealing with columns that look like numbers but which are intended to be treated as text.  (Phone numbers or long numeric serial numbers are a good example).  Setting `.set csv.infercolumntypes off` will result in all columns being loaded as text, in which case you'll need to use the KQL casting operations for those that you want to treat as different types.
+
+
+
+
+
+
 
 
  
