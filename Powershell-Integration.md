@@ -56,3 +56,8 @@ ls | edit-kql   -noqueryprefix "let sz = (s:long)  {case (isnull(s),'-',s < 1000
 *Create some folders named for the last 10 days*
 
 `edit-kql -noqueryprefix  "range N from 1d to 10d step 1d | extend D=now()-N | project T=format_datetime(D,'yyyy-MM-dd')" -NoQueryPrefix $true | % {New-Item $_.T -Type Directory }`
+
+## Caveats
+
+- Many more complex powershell types contain a heirarchy of properties.  `edit-kql` is unable to preserve this heirarchy and main also fail to map all properties in an object.   
+- Rendering is performed by writing HTML to a file in the TEMP folder and then invoking the application associated with the .html extension.  This is normally the browser.   The charting library requires internet connectivity to download JS files and will not work in offline mode.
