@@ -4,6 +4,8 @@ LokqlDX is a simple data explorer that can read CSV and Parquet files, issue que
 
 # Quick start
 
+Prebuilt-binaries are available from the [Releases](https://github.com/NeilMacMullen/kusto-loco/releases) section.
+
 The *Query/command editor* accepts both KQL queries and lokql *commands* which are signalled with a '.' prefix.  Commands/queries must be separated with a blank line but can be run (or re-run) in any order by moving the cursor into them and pressing CTRL-ENTER.
 
 
