@@ -55,7 +55,7 @@ Workspace settings are used to express persistent preferences for lokql operatio
 
 # Rendering
 
-LokqlDX supports the KQL `render` command via the [VegaGenerator](https://github.com/NeilMacMullen/VegaGenerator) library.  Vega is a javascript based charting library and charts will currently only render if you have internet connectivity.
+LokqlDX supports the KQL `render` command via the [VegaGenerator](https://github.com/NeilMacMullen/VegaGenerator) library.  *Vega is a javascript based charting library and charts will currently only render if you have internet connectivity.*
 
 The following chart types are supported:
 
