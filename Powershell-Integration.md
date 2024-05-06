@@ -42,6 +42,17 @@ The *pskql* dll contains a Powershell cmdlet which allows objects to be piped in
 
 ## Advanced examples
 
-Create some folders named for the last 10 days
+
+The `-noqueryprefix` flag is used to indicate the query is *not* implicitly prefixed with "data | " and can be used for more complex operations or where you want to define local functions.
+
+*Categorise files by size*
+
+```
+ls | edit-kql   -noqueryprefix "let sz = (s:long)  {case (isnull(s),'-',s < 1000,'s',s<1000000,'m','l')} ; data | project Name,Length,Size=sz(Length)"
+```
+![image](https://github.com/NeilMacMullen/kusto-loco/assets/9131337/ee7e2c0f-366d-4c88-b3d4-0c8f7f6175d9)
+
+
+*Create some folders named for the last 10 days*
 
 `edit-kql -noqueryprefix  "range N from 1d to 10d step 1d | extend D=now()-N | project T=format_datetime(D,'yyyy-MM-dd')" -NoQueryPrefix $true | % {New-Item $_.T -Type Directory }`
