@@ -97,4 +97,55 @@ The default behaviour is to:
 - render the result as an html table if the query was successful but does not include a `render` operator
 - render the result as a Vega chart if the `render` operator was used
 
+## Rendering to a table
+
+For generalised text output, code similar to the following can be used to process the rows and cells of a result...
+
+```CSharp
+//display the results as a pretty Spectre.Console table
+var table = new Table();
+
+// Add columns with header names
+foreach (var column in queryResult.ColumnDefinitions()) 
+   table.AddColumn(column.Name);
+    
+// Add rows.  Note that cells could contain nulls in the general case
+foreach (var row in queryResult.EnumerateRows())
+{
+   var rowCells = row.Select(CellToString).ToArray();
+   table.AddRow(rowCells);
+}
+    
+AnsiConsole.Write(table);
+
+//local method for string conversion
+string CellToString(object? cell) => cell?.ToString() ?? "<null>";
+```
+
+## Rendering to POCOs
+
+One of the challenges of turning a query result back into POCOs is that the KQL syntax allows the "shape" of a result to be quite different to the input.  For example, `project` and `extend` operators can be used to change the names and number of columns in the output data.  
+However, if you know the form of the query output the `ToRecords` method can be used..
+
+```CSharp
+public record MyExpectedType(string Type,int Count);
+var result = await context.RunQuery(....);
+var records = result.ToRecords<MyExpectedType>();
+```
+
+## Rendering to a serializable form
+
+Sometimes you want to send the result of a query across the wire. As with rendering to POCOs this is problematic if you are unsure of the shape of the data.  However, it is supported using the `AsOrderedDictionarySet` method.
+
+```CSharp
+public class MySerializableData(string Query,IReadOnlyCollection<OrderedDictionary> Rows);
+var result = await context.RunQuery(query);
+var serializableObject = new MySerializableData(query,result.AsOrderedDicionarySet());
+var json = JsonSerializer.Serialize(serializableObject);
+```
+
+
+
+
+
 
