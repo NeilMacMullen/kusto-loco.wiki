@@ -7,11 +7,11 @@ LokqlDX is a simple data explorer that can read CSV and Parquet files, issue que
 The *Query/command editor* accepts both KQL queries and lokql *commands* which are signalled with a '.' prefix.  Commands/queries must be separated with a blank line but can be run (or re-run) in any order by moving the cursor into them and pressing CTRL-ENTER.
 
 
-The *.load* command can be used to  load a CSV or parquet file.  The path can be fully qualified or relative to the local workspace data context.  
+The `.load` command can be used to  load a CSV or parquet file.  The path can be fully qualified or relative to the local workspace data context.  
 
-If a query is run, then data is shown in both the *output* window (as text) and the *datagrid* view.  If the query contains a valid "render" command then it will be rendered in the *chart* view.
+If a query is run, then data is shown in both the *output* window (as text) and the *datagrid* view.  If the query contains a valid *render* command then it will be rendered in the *chart* view.
 
-Data can be saved using the *.save* command.
+Data can be saved using the `.save` command.
 
 # Workspaces
 
@@ -25,60 +25,31 @@ By default, when creating a new workspace, **kusto.datapath** will be set to the
 
 *Commands* are prefixed with '.' and allow various operations from within the command editor.   To run a command place the cursor on the line that contains it and press CTRL-ENTER.
 
-## .help
+- `.help` lists all commands recognised by the application
 
-lists all commands recognised by the application
+- `.load` loads data files into tables.  The type of file is inferred from the suffix of the file and by default the table is named after the filename.  If a table of the same name already exists, the load will be skipped unless the -f flag is used.
 
-## .load 
+- `.save` saves the last query result to a file.   The type of file is inferred from the suffix of the file.
 
-loads data files into tables.  The type of file is inferred from the suffix of the file and by default the table is named after the filename.  If a table of the same name already exists, the load will be skipped unless the -f flag is used.
+- `.listtables` lists all tables in the context
 
-## .save  
+- `.formats` lists supported file formats for the load/save commands
 
-saves the last query result to a file.   The type of file is inferred from the suffix of the file.
+- `.mat` pushes the last query result back into the context as a new table.  
 
-## .listtables
+- `.synonym` creates an alias for a table
 
-lists all tables in the context
+- `.set` sets a variable in the current workspace
 
-## .formats
-
-lists supported file formats for the load/save commands
-
-## .mat
-
-pushes the last query result back into the context as a new table.  
-
-## .synonym 
-
-creates an alias for a table
-
-## .set
-
-sets a variable in the current workspace
-
-## .settings
-
-lists all settings for the current workspace
+- `.settings` lists all settings for the current workspace
 
 # settings
 
 Workspace settings are used to express persistent preferences for lokql operations.  Note that setting names are case-insensitive. Setting values may be interpreted as strings, numbers or boolean flags.  For boolean flags, acceptable values are *true,false,yes,no,on,off,1,0*.  For example `.set csv.trimCells no`
 
-- kusto.datapath specifies a set of folders that will be searched when loading data files.  A semi-colon is used to separated multiple entries.  The first folder in the list is used when saving files.
+- `kusto.datapath` specifies a set of folders that will be searched when loading data files.  A semi-colon is used to separated multiple entries.  The first folder in the list is used when saving files.
 
-- csv.trimcells causes the values of cells in a CSV/TSV file to have leading/trailing whitespace removed when inserted into a table.  The default values is true.
+- `csv.trimcells` causes the values of cells in a CSV/TSV file to have leading/trailing whitespace removed when inserted into a table.  The default values is true.
 
-- csv.inferColumnTypes causes lokqldx to attempt to infer the "type" of columns based on the contents of the cells.  This is necessary because CSV files are "just text".  Type-inference is usually desirable but can go wrong when dealing with columns that look like numbers but which are intended to be treated as text.  (Phone numbers or long numeric serial numbers are a good example).  Setting `.set csv.infercolumntypes off` will result in all columns being loaded as text, in which case you'll need to use the KQL casting operations for those that you want to treat as different types.
-
-
-
-
-
-
-
-
- 
-
-
+- `csv.inferColumnTypes` causes lokqldx to attempt to infer the "type" of columns based on the contents of the cells.  This is necessary because CSV files are "just text".  Type-inference is usually desirable but can go wrong when dealing with columns that look like numbers but which are intended to be treated as text.  (Phone numbers or long numeric serial numbers are a good example).  Setting `.set csv.infercolumntypes off` will result in all columns being loaded as text, in which case you'll need to use the KQL casting operations for those that you want to treat as different types.
 
