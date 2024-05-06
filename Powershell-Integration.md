@@ -44,4 +44,4 @@ The *pskql* dll contains a Powershell cmdlet which allows objects to be piped in
 
 Create some folders named for the last 10 days
 
-`edit-kql  "range N from 1d to 10d step 1d | extend D=now()-N | project T=format_datetime(D,'yyyy-MM-dd')" -NoQueryPrefix $true | % {New-Item $_.T -Type Directory }`
+`edit-kql -noqueryprefix  "range N from 1d to 10d step 1d | extend D=now()-N | project T=format_datetime(D,'yyyy-MM-dd')" -NoQueryPrefix $true | % {New-Item $_.T -Type Directory }`
