@@ -1,4 +1,6 @@
 
+Libraries are available on Nuget - search for *KustoLoco*
+
 Using the query engine from within an application is generally straightforward and follows a consistent pattern.
 
 1. Create a `KustoQueryContext` that will hold the set of tables that describe your data
