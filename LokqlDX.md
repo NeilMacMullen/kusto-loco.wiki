@@ -53,3 +53,32 @@ Workspace settings are used to express persistent preferences for lokql operatio
 
 - `csv.inferColumnTypes` causes lokqldx to attempt to infer the "type" of columns based on the contents of the cells.  This is necessary because CSV files are "just text".  Type-inference is usually desirable but can go wrong when dealing with columns that look like numbers but which are intended to be treated as text.  (Phone numbers or long numeric serial numbers are a good example).  Setting `.set csv.infercolumntypes off` will result in all columns being loaded as text, in which case you'll need to use the KQL casting operations for those that you want to treat as different types.
 
+# Rendering
+
+LokqlDX supports the KQL `render` command via the [VegaGenerator](https://github.com/NeilMacMullen/VegaGenerator) library.  The following chart types are supported:
+
+- columnchart
+- barchart
+- linechart
+- piechart
+- areachart
+- stackedareachart
+- scatterchart
+- ladderchart
+
+Support for the `with (...)` syntax is limited but `with (title= '..')` is supported.
+
+In general, charts will be rendered "as expected" but if you're not getting the results you want, you may wish to use a `project` operator prior to rendering to ensure that columns are interpreted in the expected order.
+
+*In general* columns are expected to be provided in the following order:
+- X axis
+- Y axis 
+- Series (color automatically assigned)
+- Shape (automatically assigned)
+
+For *laddercharts* the order is X1,X2,Series
+
+Charts are rendered with a button that allows them to be saved or opened in the online Vega-editor for further customisation..
+![image](https://github.com/NeilMacMullen/kusto-loco/assets/9131337/53d83e75-a5b7-4b61-98b6-ac9c991a694d)
+
+ 
