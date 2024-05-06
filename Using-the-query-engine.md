@@ -9,15 +9,13 @@ Using the query engine from within an application is generally straightforward a
 
 For trivial cases such as querying sets of records, the ContextHelper factor can be used.
 
-Here's an example of reading a CSV file, running a query and rendering the result as an html chart....
+Here's an example of reading a list of processes, running a query and rendering the result into a DataTable for presentation in a GridView....
 
 ``` CSharp
-var table = CsvLoader.LoadTable(path,"mytable");
-var context = KustoQueryCOntext.FromTables(table);
-var result =  context.RunQuery("mytable | summarize count() by Name | render piechart");
-var counts = result.DeserializeTo<MyNameCount>();
+var context = new KustoQueryContext();
+context.WrapDataIntoTable("processes", processes);
+var result = await context.RunQuery("process | where Name contains 'code');
 var dataTable = result.ToDataTable();
-var html = KustoResultRenderer.RenderToHtml(result);
 ``` 
 
 Tables can easily be generated from:
