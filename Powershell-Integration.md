@@ -4,7 +4,9 @@ The *pskql* dll contains a Powershell cmdlet which allows objects to be piped in
 
 - Download and unzip the latest release
 - Navigate to the pskql folder
-- Run `Import-Module .\pskql.dll` 
+- Run `Import-Module .\pskql.dll`
+- If you place the `import-module` command in your profile, you may need to also add an `Export-ModuleMember -Cmdlet *` step.
+
 
 
 ## Basic Queries 
