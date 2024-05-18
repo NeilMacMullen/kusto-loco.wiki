@@ -1,0 +1,1 @@
+[Introduction to the project](https://neilmacmullen.github.io/kusto/2024/05/04/kustoloco.html)
