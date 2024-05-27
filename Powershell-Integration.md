@@ -7,6 +7,8 @@ The *pskql* dll contains a Powershell cmdlet which allows objects to be piped in
 - Run `Import-Module .\pskql.dll`
 - If you place the `import-module` command in your profile, you may need to also add an `Export-ModuleMember -Cmdlet *` step.
 
+It is also possible to run the module on Linux/WSL.  In this case you must use the version in the **pskql-linux** folder.  For example:
+- `import-module /mnt/c/tools/lokql-linux/pskql.dll` 
 
 
 ## Basic Queries 
