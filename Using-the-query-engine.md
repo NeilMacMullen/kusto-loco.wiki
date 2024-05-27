@@ -137,16 +137,27 @@ var records = result.ToRecords<MyExpectedType>();
 
 ## Rendering to a serializable form
 
-Sometimes you want to send the result of a query across the wire. As with rendering to POCOs this is problematic if you are unsure of the shape of the data.  However, it is supported using the `AsOrderedDictionarySet` method.
+Sometimes you want to send the result of a query across the wire. For example you might be serving query results from an API.  A `KustoQueryResult` can be turned into a serializable from using a `KustoResultSerializer` which *marshals* the data into a string for transfer.  The recommended serializer is `ParquetResultSerializer.Default` which turns the result data into a Parquet stream... 
+
 
 ```CSharp
-public class MySerializableData(string Query,IReadOnlyCollection<OrderedDictionary> Rows);
-var result = await context.RunQuery(query);
-var serializableObject = new MySerializableData(query,result.AsOrderedDicionarySet());
-var json = JsonSerializer.Serialize(serializableObject);
+
+// Server code - turn a KustoQueryResult into a POCO which can be serialized to JSON
+
+KustoQueryResult result = await context.RunQuery(query);
+KustoResultDto dto = await ParquetResultSerializer.Default.Serialize(result);
+string json = JsonSerializer.Serialize(dto);
+
+
+// client code - get back to a KustoQueryResult
+
+string json = await client.ReadStringAsync(....) ;
+KustoResultDto dto = JsonSerializer.Deserialize<KustoResultDto>(text) 
+KustoQueryResult result = ParquetResultSerializer.Default.Deserialize(dto);
+
 ```
 
-
+Note that if the *query* contained a **render** operator, the transferred `KustoQueryResult` will contain the necessary `VisualisationState` required to perform a client-side render. 
 
 
 
