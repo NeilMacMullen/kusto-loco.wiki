@@ -1,4 +1,4 @@
-*Latest version is 1.0.3 - use the `.version` command to check what you are running.*
+*Latest version is 1.0.4 - use the `.version` command to check what you are running.*
 
 LokqlDX is a simple data explorer that can read CSV and Parquet files, issue queries on them, and render the results or save them back out to file.  A CLI equivalent (lokql) is available for scripting and automation.
 
@@ -87,4 +87,31 @@ For *laddercharts* the order is X1,X2,Series
 Charts are rendered with a button that allows them to be saved or opened in the online Vega-editor for further customisation..
 ![image](https://github.com/NeilMacMullen/kusto-loco/assets/9131337/53d83e75-a5b7-4b61-98b6-ac9c991a694d)
 
- 
+# Macros
+
+lokqldx supports *macros* which allow for easier repetition of similar queries.  A macro can be defined using a block of code similar to 
+
+```KQL
+.define countby table column
+
+$table 
+| summarize count() by $column
+
+.end
+``` 
+
+This block must be executed to define the macro (the easiest way to do this is to include it in a script file then .run the script).
+
+Macros can be executed using the .m command
+
+```KQL
+.m countby mydata Name
+```
+
+
+# Application Insights
+
+Lokqldx supports issuing KQL queries to Application insights logs using the .appinsights command
+...more to follwow
+
+
