@@ -112,6 +112,23 @@ Macros can be executed using the .m command
 # Application Insights
 
 Lokqldx supports issuing KQL queries to Application insights logs using the .appinsights command
-...more to follwow
+...more to follow
+
+# ChatGpt Copilot
+
+Lokqldx has an experimental copilot feature that allows you to use a ChatGPT assistant to perform natural-language querying.
+
+## Setup
+You must have a chatgpt API key.  
+Set the *copilot* variable in your project then load some data..
+
+![image](https://github.com/user-attachments/assets/5ad14428-6dd2-456f-8d35-9b850cf58d50)
+
+Then switch to the "copilot" tab and enter a query such as *show me the number of devices built by year as a piechart*.
+
+With luck, chatgpt will generate the appropriate kql and lokqldx with present the result!
+
+
+
 
 
