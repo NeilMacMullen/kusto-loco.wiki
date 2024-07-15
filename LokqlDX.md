@@ -124,10 +124,13 @@ Set the *copilot* variable in your project then load some data..
 
 ![image](https://github.com/user-attachments/assets/5ad14428-6dd2-456f-8d35-9b850cf58d50)
 
-Then switch to the "copilot" tab and enter a query such as *show me the number of devices built by year as a piechart*.
+Then switch to the "copilot" tab and enter a query such as 
+```show me the number of devices built by year as a piechart```
+in the lower (cyan) section
 
 With luck, chatgpt will generate the appropriate kql and lokqldx with present the result!
 
+![image](https://github.com/user-attachments/assets/ae5ebae1-623b-4a0b-8cf3-1468372160a2)
 
 
 
