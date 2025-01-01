@@ -1,6 +1,6 @@
 Home 
 * [Home](https://github.com/NeilMacMullen/kusto-loco/wiki)
-* [Applications and nuget packages](https://github.com/NeilMacMullen/kusto-loco/wiki/Applications-and-Nuget-Packages)
+* [Applications and nuget packages](Applications-and-Nuget-Packages)
 * [Basic introduction to KQL](https://github.com/NeilMacMullen/kusto-loco/wiki/Basic-introduction-to-KQL)
 
 Core Engine
