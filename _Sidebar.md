@@ -10,6 +10,7 @@ Core Engine
 
 Lokqldx (UI data explorer)
 * [LokqldDX](LokqlDX)
+* [Generating powerpoint reports](Generating-PowerPoint-reports-with-LokqlDX)
 
 Powershell
 * [Using KQL in Powershell](Powershell-Integration)
