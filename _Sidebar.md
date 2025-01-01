@@ -9,6 +9,7 @@ Core Engine
 * [Using the query engine](Using-the-query-engine)
 
 Lokqldx (UI data explorer)
+* [LokqldDX](LokqlDX)
 
 Powershell
 * [Using KQL in Powershell](Powershell-Integration)
