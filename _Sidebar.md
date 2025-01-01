@@ -11,6 +11,7 @@ Core Engine
 Lokqldx (UI data explorer)
 * [Introduction](LokqlDX)
 * [Generating powerpoint reports](Generating-PowerPoint-reports-with-LokqlDX)
+* [Accessing ApplicationInsights data](Accessing-Application-Insights-data-with-Lokqldx)
 
 Powershell
 * [Using KQL in Powershell](Powershell-Integration)
