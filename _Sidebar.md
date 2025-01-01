@@ -1,5 +1,5 @@
 Home 
-* [Home](/)
+* [Home]()
 * [Applications and nuget packages](Applications-and-Nuget-Packages)
 * [Basic introduction to KQL](Basic-introduction-to-KQL)
 
