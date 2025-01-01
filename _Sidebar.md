@@ -9,7 +9,7 @@ Core Engine
 * [Using the query engine](Using-the-query-engine)
 
 Lokqldx (UI data explorer)
-* [LokqldDX](LokqlDX)
+* [Introduction](LokqlDX)
 * [Generating powerpoint reports](Generating-PowerPoint-reports-with-LokqlDX)
 
 Powershell
