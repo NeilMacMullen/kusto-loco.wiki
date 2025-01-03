@@ -10,6 +10,7 @@ Core Engine
 
 Lokqldx (UI data explorer)
 * [Introduction](LokqlDX)
+* [Autocompletion](LokqlDx-‐-Autocomplete)
 * [Generating powerpoint reports](Generating-PowerPoint-reports-with-LokqlDX)
 * [Accessing ApplicationInsights data](Accessing-Application-Insights-data-with-Lokqldx)
 
