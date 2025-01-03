@@ -10,6 +10,7 @@ Core Engine
 
 Lokqldx (UI data explorer)
 * [Introduction](LokqlDX)
+* [Running queries and commands](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-%E2%80%90-Running-queries-and-commands)
 * [Autocompletion](LokqlDx-‐-Autocomplete)
 * [Generating powerpoint reports](Generating-PowerPoint-reports-with-LokqlDX)
 * [Accessing ApplicationInsights data](Accessing-Application-Insights-data-with-Lokqldx)
