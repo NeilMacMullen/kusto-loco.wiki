@@ -8,7 +8,7 @@ LokqlDX is a simple data explorer that can read CSV and Parquet files, issue que
 
 Prebuilt-binaries are available from the [Releases](https://github.com/NeilMacMullen/kusto-loco/releases) section.
 
-The *Query/command editor* accepts both KQL queries and lokql *commands* which are signalled with a '.' prefix.  Commands/queries must be separated with a blank line but can be run (or re-run) in any order by moving the cursor into them and pressing CTRL-ENTER.
+The *Query/command editor* accepts both KQL queries and lokql *commands* which are signalled with a '.' prefix.  Commands/queries must be separated with a blank line but can be run (or re-run) in any order by moving the cursor into them and pressing SHIFT-ENTER.
 
 
 The `.load` command can be used to  load a CSV or parquet file.  The path can be fully qualified or relative to the local workspace data context.  
@@ -27,7 +27,7 @@ By default, when creating a new workspace, **kusto.datapath** will be set to the
 
 # Commands
 
-*Commands* are prefixed with '.' and allow various operations from within the command editor.   To run a command place the cursor on the line that contains it and press CTRL-ENTER.
+*Commands* are prefixed with '.' and allow various operations from within the command editor.   To run a command place the cursor on the line that contains it and press SHIFT-ENTER.
 
 - `.help` lists all commands recognised by the application
 
