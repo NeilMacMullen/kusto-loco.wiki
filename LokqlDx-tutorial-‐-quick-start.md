@@ -20,7 +20,7 @@ The section on the top left is the *query editor* where you can enter and execut
 
 *Commands* are distinguished by starting with a leading period.  *KQL queries* are simply entered "in-line" and can span multiple lines long as they don't contain a blank line.
 
-To *execute* a command or query, you can move the text cursor to any position on any non-blank line and press the SHIFT and ENTER keys at the same time.
+To *execute* a command or query, you can move the text cursor to any position on any non-blank line and press the SHIFT and ENTER keys at the same time.  (For more information see [running queries and commands](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-%E2%80%90-Running-queries-and-commands).)
 
 Let's start by clicking on the `print "Hello KQL"` line to position the text cursor then pressing SHIFT-ENTER.
 
