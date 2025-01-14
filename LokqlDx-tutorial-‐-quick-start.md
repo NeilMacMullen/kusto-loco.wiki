@@ -4,7 +4,7 @@ This tutorial is intended to show you the very basics of loading, querying and a
 
 ## Loading the example workspace
 
-If you downloaded the prebuilt-binaries, you will find a "tutorials" folder within the zip file, otherwise you can download the material from the [code link goes here](link) section of the repository.
+If you downloaded the prebuilt-binaries, you will find a "tutorials" folder within the zip file, otherwise you can download the material from the [tutorials](https://github.com/NeilMacMullen/kusto-loco/tree/main/docs/tutorials) section of the repository.
 
 Note you'll need to download both the *quickstart.lokqldx* workspace and the *traffic.csv* dataset and store them in the same folder.
 
