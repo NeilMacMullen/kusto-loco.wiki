@@ -72,4 +72,10 @@ Although we've generated a chart, the underlying *data* is still available.  In 
 
 ![image](https://github.com/user-attachments/assets/a1aca645-29a2-4481-9dc8-ed9dd362c4b6)
 
+## Saving data 
+
+lokqlDx remembers the results of the last query you ran and many commands implicitly refer to this.
+
+If you execute the `.save c:\temp\distance_by_vehicle_type.csv` command after running the chart query, you should see that a new csv file is created at the specified path and that it contains the same data as shown in the *Data* display.
+
 
