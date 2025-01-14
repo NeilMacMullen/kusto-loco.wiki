@@ -8,4 +8,4 @@ or the full list of [Tutorials](https://github.com/NeilMacMullen/kusto-loco/wiki
 
 More detailed documentation is available from the LokqlDx section of the [Wiki](https://github.com/NeilMacMullen/kusto-loco/wiki)
 
-lokqlDx is part of the [kstuo-loco](https://github.com/NeilMacMullen/kusto-loco) project
+lokqlDx is part of the [kusto-loco](https://github.com/NeilMacMullen/kusto-loco) project
