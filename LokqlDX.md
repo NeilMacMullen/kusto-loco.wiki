@@ -2,7 +2,8 @@
 
 LokqlDX is a simple data explorer that can read CSV and Parquet files, issue queries on them, and render the results or save them back out to file.  A CLI equivalent (lokql) is available for scripting and automation.
 
-![image](https://github.com/NeilMacMullen/kusto-loco/assets/9131337/ef8fd072-db8c-4ba0-8e44-aaca8157d918)
+<img width="630" alt="image" src="https://github.com/user-attachments/assets/5c1fd23c-a07a-4580-8695-79e45f301134" />
+
 
 # Quick start
 
