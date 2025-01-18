@@ -1,1 +1,1 @@
-Info about webview2 here
+Lokqldx relies on the Microsoft WebView2 control to render charts and data.   This control may already be shipped with later versions of Windows but if not the application can download the installer or you can obtain it from [the official site](https://developer.microsoft.com/en-us/microsoft-edge/webview2/?form=MA13LH)
