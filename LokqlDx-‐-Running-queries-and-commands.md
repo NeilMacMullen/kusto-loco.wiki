@@ -4,7 +4,7 @@ For example, in this screenshot, positing the cursor anywhere inside the KQL que
 
 ![image](https://github.com/user-attachments/assets/1868fce8-e637-4972-9261-718d99fc4d68)
 
-However, the blank lines between the commands and query are removed, pressing SHIFT-ENTER will cause the *.load* command to be run following by executing the KQL query and then the *.save* command
+However, if the blank lines between the commands and query are removed, pressing SHIFT-ENTER will cause the *.load* command to be run following by executing the KQL query and then the *.save* command
 
 ![image](https://github.com/user-attachments/assets/d14a900f-551c-49a7-ac80-53337355e7cc)
 
