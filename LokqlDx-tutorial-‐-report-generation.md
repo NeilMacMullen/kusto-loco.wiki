@@ -27,6 +27,27 @@ If you open the generated file *testreport.pptx* in powerpoint you should see so
 
 ![image](https://github.com/user-attachments/assets/c6d3d526-9fd0-4600-a6e6-f923c0c938c0)
 
+## What's going on here?
+
+The relevant section of the workspace is at the end...
+![image](https://github.com/user-attachments/assets/79a84d08-540a-46e9-9675-227885006dab)
+
+The *startreport* command is being used to load a *template* powerpoint file which contains 
+elements which have been named to match the results generated in the first part of the workspace.
+
+*addtoreport* is used to add a named result (saved using the *push* command) to the powerpoint. 
+By default, *addtoreport* will assume the element and the result you want to store to it have the same name.
+
+Finally *finishreport* is used to write out the new powerpoint into a different file.
+
+## Other points
+
+In this example we've used the *set* command to change the variable *vega.theme* during the powerpoint generation.
+That controls the styling of the charts.  It may seem odd to do this during the report generation rather than 
+during the query phase but saved results only contain basic visualisation instructions; they are not fully 
+rendered until required.
+  
+
 
 ## Further information 
 
