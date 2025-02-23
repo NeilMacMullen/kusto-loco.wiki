@@ -45,6 +45,26 @@ The `loadexcel` command cane be used to load all worksheets (one table per works
 
 ### text files
 
+## Materializing previous results
+The results of a _previous_ query can be stored back into the context using the `materialize` command. 
+
+```KQL
+.load dataset.csv
+
+dataset 
+| extend Category=case(.....)
+
+.materialize categorised
+
+categorised | count
+categorised | summarize count() by Category
+
+```
+
+
+### ApplicationInsights 
+
+see....
 
 
 
