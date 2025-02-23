@@ -1,11 +1,12 @@
-## *12 Feb 2025 :  Latest version is [1.1.2](https://github.com/NeilMacMullen/kusto-loco/releases/tag/v1.1.2) - use the `.version` command to check what you are running.*
 
-LokqlDX is a simple data explorer that can read CSV and Parquet files, issue queries on them, and render the results or save them back out to file.  A CLI equivalent (lokql) is available for scripting and automation.
+LokqlDX is a simple data explorer that can read data from a variety of file-formats, issue queries KQL, and render the results or save them back out to file.  A CLI equivalent (lokql) is available for scripting and automation.
 
 <img width="630" alt="image" src="https://github.com/user-attachments/assets/5c1fd23c-a07a-4580-8695-79e45f301134" />
 
 
 # Quick start
+
+See the [5 minute quick start tutorial](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-tutorial-%E2%80%90-quick-start)
 
 Prebuilt-binaries are available from the [Releases](https://github.com/NeilMacMullen/kusto-loco/releases) section.
 
