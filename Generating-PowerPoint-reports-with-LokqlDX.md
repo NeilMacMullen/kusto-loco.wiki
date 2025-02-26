@@ -7,6 +7,10 @@ The basic recipe is...
 - Use a succession of **.addtoreport** commands to insert content into the template
 - Save the report out to a new file using the **.finishreport** command.
 
+## Tutorial
+
+See the worked [tutorial](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-tutorial-%E2%80%90-report-generation) for a real-world example.
+
 ## Creating the template
 
 You'll need to create a pptx file with at least one slide.  The **.addtoreport** command works by searching for a named element of the appropriate type.  If no element can be found, one is added at the end of the presentation. This behaviour is intended to make it easier to quickly scaffold reports from existing queries.
