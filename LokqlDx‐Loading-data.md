@@ -13,7 +13,7 @@ Tables can be loaded from a number of sources:
 The `addtable` command can be used to quickly add small tables from inline data. 
 
 ```
-.addtable
+.addtable sampleData
 A  |  B
 1  |  2
 3  |  4
@@ -21,7 +21,10 @@ A  |  B
 
 ## Loading tables from files
 
-External files can be loaded using the `.load path-to-file tablename` command.  The file format is determined by the extension.  If no tablebame is specified, the file-name (without the extension) is used to name the table. I.e. the command  `.load C:\mydata\ages.csv` will create a table called *ages*.  By default, the `.load` command will skip the reload of data if the target table already exists but the `-f` flag can be used to force a reload if, for example, you want to fetch updated data from the file.
+External files can be loaded using the `.load path-to-file tablename` command.  The file format is determined by the extension.  If no table-name is specified, the file-name (without the extension) is used to name the table. I.e. the command  `.load C:\mydata\ages.csv` will create a table called *ages*.  By default, the `.load` command will skip the reload of data if the target table already exists but the `-f` flag can be used to force a reload if, for example, you want to fetch updated data from the file.
+
+![image](https://github.com/user-attachments/assets/32833238-dfd1-4ee5-a1aa-d48f52ba5d42)
+
 
 ### Drag-and-drop
 
