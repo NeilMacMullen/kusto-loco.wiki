@@ -9,8 +9,6 @@ Using the query engine from within an application is generally straightforward a
 4. Do something with the result of the query.
 5. Goto 3
 
-For trivial cases such as querying sets of records, the ContextHelper factor can be used.
-
 Here's an example of reading a list of processes, running a query and rendering the result into a DataTable for presentation in a GridView....
 
 ``` CSharp
@@ -22,6 +20,7 @@ var dataTable = result.ToDataTable();
 
 Tables can easily be generated from:
 - C# records or POCOs 
+- DataTables and DataSets
 - A number of standard file formats including
   - CSV
   - Parquet
@@ -59,8 +58,6 @@ If the data being passed in will be "owned" by the the context, it is safe to us
 
 See [this page](https://github.com/NeilMacMullen/kusto-loco/wiki/Data-lifecycle-and-performance-considerations) for a fuller discussion.
 
-
-
 ```CSharp
 public readonly record struct MyThing(string Name,int Size);
 public class MyMutableThing(string Name,int Size);
@@ -71,6 +68,17 @@ IReadOnlyCollection<MyMutableThing> myMutableThings = ... create a set of MyMuta
 var context = new KustoQueryContext()
                 .WrapDataIntoTable("things",myThings)
                 .CopyDataIntoTable("things2,myMutableThings);
+```
+
+## From DataTable/Dataset
+
+```Csharp
+var context = new KustoQueryContext()
+              .AddTableFromDataTable(myDataTable);
+
+var context = new KustoQueryContext()
+              .AddTablesFromDataSet(myDataSet);
+
 ```
 
 # Working with query results
