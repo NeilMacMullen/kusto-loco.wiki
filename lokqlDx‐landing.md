@@ -1,4 +1,4 @@
-## *23 Feb 2025 :  The latest released version is [1.1.3](https://github.com/NeilMacMullen/kusto-loco/releases/tag/v1.1.3)*
+## *24 Mar 2025 :  The latest released version is [1.1.4](https://github.com/NeilMacMullen/kusto-loco/releases/tag/v1.1.4)*
 Use the `.version` command to check what you are running.
 
 LokqlDX is a simple data explorer that can read data from CSV, Excel,Parquet and JSON files, issue queries on them, and render the results or save them back out to file.  A CLI equivalent (lokql) is available for scripting and automation.
