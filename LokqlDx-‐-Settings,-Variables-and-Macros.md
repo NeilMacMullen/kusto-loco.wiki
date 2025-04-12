@@ -32,4 +32,26 @@ The `.settings` command can be used to display all current settings.
 ## Environment variables
 Environment variables are automatically imported as settings and are prefixed with "env.".  
 
+## Macros
+Macros are defined using the `.define` and `.end` keywords and are invoked using `.macro`.  Macros can accept arguments.  For example:
 
+```KQL
+
+#define a simple macro to calculate duplicates in a table
+.define columnDuplicates table column
+$table 
+| summarize count() by $column
+| where count_ > 1
+| order by count_
+.end
+
+#define some test data
+.addtable testdata
+A,B
+1,x
+2,y
+3,x
+
+#run the macro
+.macro columnDuplicates testdata B
+```
