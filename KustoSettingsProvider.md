@@ -1,0 +1,1 @@
+The `KustoSettingsProvider` is a "standard" way of providing settings to different components within the codebase.  It can be thought of as a set of key-value pairs.
