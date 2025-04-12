@@ -5,19 +5,21 @@ See [this page](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-%E2%80%
 For settings that modify colors, the color format should be specified with standard HTML format, e.g. `#BA216C`
 
 - `scottplot.palette` Sets the name of the color palette. See the [ScottPlot cookbook](https://www.scottplot.net/cookbook/5.0/palettes/) for a complete list.
-
 - `scottplot.figurebackground.color` Sets the figure background
-
 - `scottplot.databackground.color` Sets the data area background
-
 - `scottplot.axes.color` Set axis line color
-
 - `scottplot.majorlinecolor` Sets the major line/tick color
-
 - `scottplot.legend.backgroundcolor` Sets the background color for the legend
-
 - `scottplot.legend.fontcolor` Sets the font color for the legend
-
 - `scottplot.legend.outlinecolor` Sets the outline color for the box containing the legend
-
+- `scottplot.legend.fontsize` Sets fontize for legend
 - `scottplot.legend.placement` Controls the legend placement. Legends can either be placed outside an edge *left,right,top,bottom" or inside the plot with the alignment specified.  Eg "upperright vertical"
+
+## Experimental settings
+
+Note these settings may cause rendering artefacts
+
+- `scottplot.axes.bottom.label.rotation`
+- `scottplot.axes.left.label.rotation`
+- `scottplot.axes.bottom.ticklabelstyle.rotation`
+- `scottplot.axes.left.ticklabelstyle.rotation`
