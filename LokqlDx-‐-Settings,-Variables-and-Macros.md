@@ -26,5 +26,10 @@ Collections of settings can be invoked together by placing them in a macro...
 .macro mychart
 ```
 
+## Listing settings
+The `.settings` command can be used to display all current settings.
+
+## Environment variables
+Environment variables are automatically imported as settings and are prefixed with "env.".  
 
 
