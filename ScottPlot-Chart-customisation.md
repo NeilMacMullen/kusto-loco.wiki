@@ -1,6 +1,6 @@
 Scottplot charts can be customised using a number of different settings.
 
-See [this page](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-%E2%80%90-Settings,-Variables-and-Macros) for instructions on how to change settings in LokqlDx or [this page](https://github.com/NeilMacMullen/kusto-loco/wiki/KustoSettingsProvider) if you are consuming the libraries from code.
+See [this page](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-%E2%80%90-Settings,-Variables-and-Macros) for instructions on how to change settings in [LokqlDx](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDX) or [this page](https://github.com/NeilMacMullen/kusto-loco/wiki/KustoSettingsProvider) if you are consuming the libraries from code.
 
 For settings that modify colors, the color format should be specified with standard HTML format, e.g. `#BA216C`
 
