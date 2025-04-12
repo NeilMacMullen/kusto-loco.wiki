@@ -38,7 +38,7 @@ Macros are defined using the `.define` and `.end` keywords and are invoked using
 ```KQL
 
 #define a simple macro to calculate duplicates in a table
-.define columnDuplicates table column
+.define dups table  column
 $table 
 | summarize count() by $column
 | where count_ > 1
@@ -53,5 +53,5 @@ A,B
 3,x
 
 #run the macro
-.macro columnDuplicates testdata B
+.macro dups testdata B
 ```
