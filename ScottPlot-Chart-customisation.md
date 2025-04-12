@@ -18,8 +18,11 @@ For settings that modify colors, the color format should be specified with stand
 ## Experimental settings
 
 Note these settings may cause rendering artefacts
-
+- `scottplot.axes.bottom.label.fontsize`
+- `scottplot.axes.left.label.fontsize`
 - `scottplot.axes.bottom.label.rotation`
 - `scottplot.axes.left.label.rotation`
 - `scottplot.axes.bottom.ticklabelstyle.rotation`
 - `scottplot.axes.left.ticklabelstyle.rotation`
+- `scottplot.axes.bottom.ticklabelstyle.fontsize`
+- `scottplot.axes.left.ticklabelstyle.fontsize`
