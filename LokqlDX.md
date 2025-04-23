@@ -61,33 +61,7 @@ Workspace settings are used to express persistent preferences for lokql operatio
 
 # Rendering
 
-LokqlDX supports the KQL `render` command via the [VegaGenerator](https://github.com/NeilMacMullen/VegaGenerator) library.  *Vega is a javascript based charting library and charts will currently only render if you have internet connectivity.*
-
-The following chart types are supported:
-
-- columnchart
-- barchart
-- linechart
-- piechart
-- areachart
-- stackedareachart
-- scatterchart
-- ladderchart
-
-Support for the `with (...)` syntax is limited but `with (title= '..')` is supported.
-
-In general, charts will be rendered "as expected" but if you're not getting the results you want, you may wish to use a `project` operator prior to rendering to ensure that columns are interpreted in the expected order.
-
-*In general* columns are expected to be provided in the following order:
-- X axis
-- Y axis 
-- Series (color automatically assigned)
-- Shape (automatically assigned)
-
-For *laddercharts* the order is X1,X2,Series
-
-Charts are rendered with a button that allows them to be saved or opened in the online Vega-editor for further customisation..
-![image](https://github.com/NeilMacMullen/kusto-loco/assets/9131337/53d83e75-a5b7-4b61-98b6-ac9c991a694d)
+LokqlDX supports the KQL `render` command via the [ScottPlot](https://github.com/ScottPlot/ScottPlot) charting library.  
 
 # Macros
 
