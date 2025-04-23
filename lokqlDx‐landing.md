@@ -1,4 +1,4 @@
-## *24 Mar 2025 :  The latest released version is [1.1.4](https://github.com/NeilMacMullen/kusto-loco/releases/tag/v1.1.4)*
+## *23 April 2025 :  The latest released version is [1.2.0](https://github.com/NeilMacMullen/kusto-loco/releases/tag/v1.2.0)*
 
 *Use the 'Show on github' button to enable links*
 
