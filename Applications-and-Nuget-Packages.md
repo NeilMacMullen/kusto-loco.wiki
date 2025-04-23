@@ -3,6 +3,7 @@
   - KustoLoco.Core - the core query engine for embedding in your own application
   - KustoLoco.FileFormats - a set of file readers and writers for standard formats
   - KustLoco.Rendering - supports rendering to HTML charts using Vega-Lite
+  - KustoLoco.Rendering.Scottplot - supports rendering to ScottPlot charts
   - KustoLoco.SourceGeneration - used for creating custom functions
 - Applications
   - Lokql - a scriptable command-line tool for data exploration and manipulation
