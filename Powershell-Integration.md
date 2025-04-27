@@ -1,7 +1,14 @@
 The *pskql* dll contains a Powershell cmdlet which allows objects to be piped into a KustoLoco table and queried.  The results are emitted as objects to support further pipelining
 
-## Installation
+## Requirements
+- PowerShell *v7.5+* - refer to the Microsoft installation [documentation](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.5
+) for your OS.
+You may receive an error similar to the following if this is out of date:
+```
+Could not load file or assembly 'System.Management.Automation, Version=7.x..., Culture=neutral, PublicKeyToken=...' or one of its dependencies. The system cannot find the file specified.
+```
 
+## Installation
 - Download and unzip the latest release
 - Navigate to the pskql folder
 - Run `Import-Module .\pskql.dll`
