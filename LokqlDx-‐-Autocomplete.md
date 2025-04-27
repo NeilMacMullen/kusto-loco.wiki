@@ -13,9 +13,6 @@ With select commands that take a file path as input, a list of completion result
 
 ![Animation](https://github.com/user-attachments/assets/f0903481-1d76-46f3-bab8-36c210d721f2)
 
-Nested folders 
-
-
 ## Table names
 
 Press the '[' key to obtain a list of available tables.
