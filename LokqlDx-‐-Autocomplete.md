@@ -7,6 +7,15 @@ Press the period ('.') key at the beginning of a line to bring up the list of av
 
 ![image](https://github.com/user-attachments/assets/6b9f9e9a-2272-4f29-b3d8-5a43e6053e44)
 
+### Path Intellisense
+
+With select commands that take a file path as input, a list of completion results will appear when an existing absolute path is typed.
+
+![Animation](https://github.com/user-attachments/assets/f0903481-1d76-46f3-bab8-36c210d721f2)
+
+Nested folders 
+
+
 ## Table names
 
 Press the '[' key to obtain a list of available tables.
@@ -32,5 +41,3 @@ Pressing the '|' (pipe) key will pop up a list of operators
 Pressing the '?' key will pop up a list of functions
 
 ![image](https://github.com/user-attachments/assets/a5df305c-5729-4a9d-b545-40d96d0bec94)
-
- 
