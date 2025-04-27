@@ -9,7 +9,7 @@ Press the period ('.') key at the beginning of a line to bring up the list of av
 
 ### Path Intellisense
 
-With select commands that take a file path as input, a list of completion results will appear when an existing absolute path is typed.
+With select commands that take a file path as input, a list of completion results will appear when an existing absolute path is typed after the command.
 
 ![Animation](https://github.com/user-attachments/assets/f0903481-1d76-46f3-bab8-36c210d721f2)
 
