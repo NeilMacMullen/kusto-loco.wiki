@@ -38,3 +38,8 @@ Pressing the '|' (pipe) key will pop up a list of operators
 Pressing the '?' key will pop up a list of functions
 
 ![image](https://github.com/user-attachments/assets/a5df305c-5729-4a9d-b545-40d96d0bec94)
+
+## KQL settings
+After settings are populated (i.e. by the `set` command), pressing the `$` key will pop up a list of settings.
+
+![image](https://github.com/user-attachments/assets/9cf0d5ba-cc98-4002-8086-b8b26fc9e6d1)
