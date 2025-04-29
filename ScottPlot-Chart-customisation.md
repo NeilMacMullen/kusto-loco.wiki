@@ -4,7 +4,7 @@ See [this page](https://github.com/NeilMacMullen/kusto-loco/wiki/LokqlDx-%E2%80%
 
 For settings that modify colors, the color format should be specified with standard HTML format, e.g. `#BA216C`
 
-- `scottplot.palette` Sets the name of the color palette. See the [ScottPlot cookbook](https://www.scottplot.net/cookbook/5.0/palettes/) for a complete list.
+- `scottplot.palette` Sets the name of the color palette. See the [ScottPlot cookbook](https://www.scottplot.net/cookbook/5.0/palettes/) for a complete list.  A custom palette with can be defined using the syntax "#12abf3 #76f42e ..."
 - `scottplot.figurebackground.color` Sets the figure background
 - `scottplot.databackground.color` Sets the data area background
 - `scottplot.axes.color` Set axis line color
