@@ -14,6 +14,7 @@ For settings that modify colors, the color format should be specified with stand
 - `scottplot.legend.outlinecolor` Sets the outline color for the box containing the legend
 - `scottplot.legend.fontsize` Sets fontize for legend
 - `scottplot.legend.placement` Controls the legend placement. Legends can either be placed outside an edge *left,right,top,bottom" or inside the plot with the alignment specified.  Eg "upperright vertical"
+- `scottplot.scatter.markersize` - controls the marker size for scattercharts.  A Value of 5..20 is suggested.
 
 ## Experimental settings
 
