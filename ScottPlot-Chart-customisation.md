@@ -6,8 +6,8 @@ For settings that modify colors, the color format should be specified with stand
 
 - `scottplot.axisorder` controls how columns are transformed to axes.  See [advanced charting](https://github.com/NeilMacMullen/kusto-loco/wiki/AdvancedCharting) for further details.
 - `scottplot.palette` Sets the name of the color palette. 
-  - Use a standard [ScottPlot palette name](https://www.scottplot.net/cookbook/5.0/palettes/)
-  - A standard [ScottPlot colormap name](https://www.scottplot.net/cookbook/5.0/colormaps/).  See [advanced charting](https://github.com/NeilMacMullen/kusto-loco/wiki/AdvancedCharting) for further details.
+  - Use a standard [ScottPlot palette](https://www.scottplot.net/cookbook/5.0/palettes/) name.
+  - A standard [ScottPlot colormap](https://www.scottplot.net/cookbook/5.0/colormaps/) name.  See [advanced charting](https://github.com/NeilMacMullen/kusto-loco/wiki/AdvancedCharting) for further details.
   - A custom palette, defined using the syntax `"#12abf3 #76f42e ..."`
 - `scottplot.figurebackground.color` Sets the figure background
 - `scottplot.databackground.color` Sets the data area background
