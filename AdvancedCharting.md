@@ -8,4 +8,5 @@ The `scottplot.axisorder` setting can be set to `explicit` to override this beha
 
 ## Color assignment
 
-By default, colors 
+Colors are assigned from the pallette/colormap specified by `scottplot.palette`.  The default behaviour is for each series to be assigned a color from the palette but each point can be assigned a specific color by creating a result column named `_color`.   Note that when using palettes based on colormaps, the palette will contain 256 colors so use of a `_color` column is required.
+
