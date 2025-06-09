@@ -1,7 +1,10 @@
 
-LokqlDX is a simple data explorer that can read data from a variety of file-formats, issue queries KQL, and render the results or save them back out to file.  A CLI equivalent (lokql) is available for scripting and automation.
+LokqlDX is a simple cross-platform data explorer that can read data from a variety of file-formats, issue queries KQL, and render the results or save them back out to file. 
 
-<img width="630" alt="image" src="https://github.com/user-attachments/assets/5c1fd23c-a07a-4580-8695-79e45f301134" />
+A CLI equivalent (lokql) is available for scripting and automation.  
+
+![image](https://github.com/user-attachments/assets/d155433d-1a1a-45cc-9182-e580e124f0e3)
+
 
 
 # Quick start
