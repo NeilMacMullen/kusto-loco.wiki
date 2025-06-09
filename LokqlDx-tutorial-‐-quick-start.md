@@ -11,7 +11,8 @@ Note you'll need to download both the *quickstart.lokqldx* workspace and the *tr
 Open the lokqlDx application and use the "File->Open Workspace" menu to load the *quickstart* workspace.
 
 After loading the application, you should see something like this...
-![image](https://github.com/user-attachments/assets/817e32e9-d3e5-4ce2-a667-b3e64740d261)
+![image](https://github.com/user-attachments/assets/b25d3829-9d70-46a6-a9e7-1889fc1ee8dd)
+
 
 
 ## Executing commands 
