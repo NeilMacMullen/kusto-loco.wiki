@@ -2,6 +2,7 @@
 - **CTRL-SHIFT-ENTER** - execute everything in the query window
 - **CTRL-SHIFT-UP/DOWN** - move up/down to previous/next block
 - **CTRL-F** - Find
+- **CTRL-H** - Replace
 - **CTRL-Z** - Undo
 - *Drag and drop* - drag file into editor to insert `.load` command
 ***
@@ -9,7 +10,7 @@
 - **ALT-Z** - Toggle word-wrap
 - **ALT-N** - Toggle line-numbers
 ***
-- **[** - auto-completion on table-names
+- **\[** - auto-completion on table-names
 - **@** - auto-completion on column-names
 - **?** - auto-completion on KQL functions
 - **|** - auto-completion on KQL operators
