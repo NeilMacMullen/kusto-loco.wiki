@@ -13,7 +13,7 @@
 - **\[** - auto-completion on table-names
 - **@** - auto-completion on column-names
 - **?** - auto-completion on KQL functions
-- **|** - auto-completion on KQL operators
+- **\|** - auto-completion on KQL operators
 - **$** - auto-completion on KQL settings
 - **.** - auto-completion on KQL commands
 
