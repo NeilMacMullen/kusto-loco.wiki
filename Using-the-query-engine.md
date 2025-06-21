@@ -93,6 +93,33 @@ var result = await context.RunQuery(....);
 var dataTable = result.ToDataTable(maxRowsToDisplay);
 myDataGrid.ItemsSource = dataTable.DefaultView;
 ```
+
+## rendering to image/sixel or ScottPlot chart
+
+```CSharp
+var result = await context.RunQuery(....);
+
+//set the rendering options
+var settings = new KustoSettingsProvider();
+settings.Set("scottplot.palette","penumbra");
+
+//render to sixel
+var sixel =ScottPlotKustoResultRenderer.RenderToSixelWithPad(result, settings, 5);
+Console.Writeline(sixel);
+
+//render to image
+var format = ImageFormat.Png;
+var imageBytes = ScottPlotKustoResultRenderer.RenderToImage(result, format, 800, 600, settings);
+
+//render to Plot control
+WpfPlot1.Reset();
+var plot = WpfPlot1.Plot; 
+plot.Clear();
+ScottPlotKustoResultRenderer.RenderToPlot(WpfPlot1.Plot,result,settings);
+WpfPlot1.Refresh();
+```
+
+
 ## Rendering to HTML (Charts)
 
 The KustoLoco.Rendering library can be used to render results to html and display them in a WPF [WebView](https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf) control.
