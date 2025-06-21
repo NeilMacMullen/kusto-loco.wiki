@@ -168,5 +168,7 @@ KustoQueryResult result = ParquetResultSerializer.Default.Deserialize(dto);
 Note that if the *query* contained a **render** operator, the transferred `KustoQueryResult` will contain the necessary `VisualisationState` required to perform a client-side render. 
 
 
+## Code Samples
 
+See the [samples](Sample Code) page for a list of working code-examples.
 
