@@ -172,3 +172,7 @@ Note that if the *query* contained a **render** operator, the transferred `Kusto
 
 See the [samples](Sample-Code) page for a list of working code-examples.
 
+## Showcase
+
+If you're using Kusto-Loco in a project, I'd love to hear about it.  Post in the [Showcase](https://github.com/NeilMacMullen/kusto-loco/discussions/332) discussion forum.
+
