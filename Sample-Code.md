@@ -22,7 +22,11 @@ A CLI repl (read-evaluate-print-loop) that enables the user to load CSV files an
 
 ## CustomFunction
 
-CLI application that demonstrates how custome functions can be added to the query engine.
+CLI application that demonstrates how custom functions can be added to the query engine.
+
+![image](https://github.com/user-attachments/assets/1582ee26-48b6-43ce-b2b6-46e913ae7d97)
+
+
 
 ## WebApp WebAppClient
 
