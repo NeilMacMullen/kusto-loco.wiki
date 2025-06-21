@@ -170,5 +170,5 @@ Note that if the *query* contained a **render** operator, the transferred `Kusto
 
 ## Code Samples
 
-See the [samples](Sample Code) page for a list of working code-examples.
+See the [samples](Sample-Code) page for a list of working code-examples.
 
