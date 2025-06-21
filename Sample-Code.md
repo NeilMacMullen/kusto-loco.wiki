@@ -9,7 +9,10 @@ Processes is a CLI application which reads the current list of processes and all
 
 ## ProcessesWPF
 
-A WPF application that reads the current list of processes and allows the user to issue KQL queries against themm.
+A WPF application that reads the current list of processes and allows the user to issue KQL queries against them.  Charts are rendered using ScottPlot.WPF
+
+![image](https://github.com/user-attachments/assets/511daf24-a39a-4760-90cd-aa7a622a7336)
+
 
 
 ## csvrepl
