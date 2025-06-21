@@ -4,6 +4,9 @@ The [samples](https://github.com/NeilMacMullen/kusto-loco/tree/main/samples) fol
 
 Processes is a CLI application which reads the current list of processes and allows the user to issue KQL queries against them.  Results can be rendered as tables, or charts.
 
+![image](https://github.com/user-attachments/assets/68be99b0-a044-4beb-befe-344fdb86302f)
+
+
 ## ProcessesWPF
 
 A WPF application that reads the current list of processes and allows the user to issue KQL queries against themm.
@@ -11,7 +14,11 @@ A WPF application that reads the current list of processes and allows the user t
 
 ## csvrepl
 
-A CLI repl (read-evaluate-print-loop) that enables the user to load CSV files and issue queries against them.  Results can be displayed as tables or sixel charts.
+A CLI repl (read-evaluate-print-loop) that enables the user to load CSV files and issue queries against them.  Results can be displayed as tables or charts.
+
+![image](https://github.com/user-attachments/assets/5af558dc-8812-4dc8-bcf7-22905cf7ab53)
+
+
 
 ## CustomFunction
 
