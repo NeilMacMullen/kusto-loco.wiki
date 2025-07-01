@@ -2,21 +2,25 @@
 
 ```kql 
 
-.set resource /subscriptions/3f57a...
+.set tenantid 1eb4...
+.set rid /subscriptions/3f57a...
+.set svc "$tenantid:$rid"
+.set timescale 1d
 
-.appinsights $resource 14d
+.appinsights $svc $timescale
 exceptions
 | summarize count() by bin(timestamp,1d)
 | render columnchart
 ``` 
-
-
-![image](https://github.com/user-attachments/assets/1e83dcd7-7143-4bce-9137-7d71c23ed4a1)
+![image](https://github.com/user-attachments/assets/7ca3a90d-d97e-42aa-b693-8ecdd734a009)
 
 ## command format
 **.appinsights** requires two parameters and must be followed by the query to issue to the resource
 - Rid.  This is the resource id of the application-insights resource
 - Timeframe.  This is the time-range for the query.  The parameter may be specified using KQL syntax, i.e. "14d" for 2 weeks or "6h" for 6 hours.
+
+The resource-id may optionally be prefixed with a *tenant-id* as shown above.  This may be useful if you have multiple Azure accounts on different tenants and are currently logged into a tenant other than the owner of the application insights resource.
+
 
 ## Obtaining resource-ids
 
@@ -30,10 +34,6 @@ The editor is preloaded with application-insight table and column names.
 - Once a table has been entered, pressing '@' will display a list of columns appropriate for that table.
 
 ## Rendering 
-There is currently a mismatch between the way that application-insights and lokqldx interpret column order to create charts.  For simple charts this is unlikely to cause problems but if results do not render correctly locally you may need to project columns in a specific order.  Lokqldx uses the following convention:
-- first column is mapped to the X axis
-- second column is mapped to the Y axis
-- third column (if present) is used as the key/series-identifier
 
 Lokqldx is capable of rendering more chart types than application insights.  For example, lokqldx can render results as a linechart.  The easiest way to accomplish this is to:
 - issue the appinsights query without a render operator
