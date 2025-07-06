@@ -43,12 +43,11 @@ It is also possible to run the module on Linux/WSL.  In this case you must use t
 
 ![image](https://github.com/NeilMacMullen/kusto-loco/assets/9131337/ff0baa46-06ed-424a-a08d-94da43d395b0)
 
-*Results can be rendered in a browser (requires internet connectivity)*
+*Sixel charts can also be generated if you are using Windows Terminal Preview*
 
-`ls | Edit-Kql "project Name,Length | order by Length | take 10 | render piechart"`  
+`Get-Process  | edit-kql "summarize Peak=sum(PeakPagedMemorySize64) by Name | order by Peak | take 20 | render barchart"`
 
-![image](https://github.com/NeilMacMullen/kusto-loco/assets/9131337/17437b4f-1f64-4672-a022-b6d62498093e)
-
+![image](https://github.com/user-attachments/assets/31e37b92-9386-4625-95a9-68c109017c04)
 
 
 ## Advanced examples
@@ -71,4 +70,3 @@ ls | edit-kql   -noqueryprefix "let sz = (s:long)  {case (isnull(s),'-',s < 1000
 ## Caveats
 
 - Many more complex powershell types contain a heirarchy of properties.  `edit-kql` is unable to preserve this heirarchy and main also fail to map all properties in an object.   
-- Rendering is performed by writing HTML to a file in the TEMP folder and then invoking the application associated with the .html extension.  This is normally the browser.   The charting library requires internet connectivity to download JS files and will not work in offline mode.
