@@ -4,11 +4,23 @@ This tutorial is intended to show you the very basics of loading, querying and a
 
 ## Loading the example workspace
 
-If you downloaded the prebuilt-binaries, you will find a "tutorials" folder within the zip file, otherwise you can download the material from the [tutorials](https://github.com/NeilMacMullen/kusto-loco/tree/main/docs/tutorials) section of the repository.
+### If you installed lokqldx via  setup.exe 
+You can find the tutorials by searching for "Lokqldx Tutorials Folder" 
+<img width="765" height="497" alt="image" src="https://github.com/user-attachments/assets/a1e3e97a-486b-4635-88ea-d41c27be3fa1" />
+
+Open the folder and double-click on the *quickstart* file: 
+
+<img width="716" height="318" alt="image" src="https://github.com/user-attachments/assets/41417364-044d-428f-87a5-ed74fdc4e94c" />
+
+### If you built lockqldx from source
+You can obtain the material from the [tutorials](https://github.com/NeilMacMullen/kusto-loco/tree/main/docs/tutorials) section of the repository.
 
 Note you'll need to download both the *quickstart.lokqldx* workspace and the *traffic.csv* dataset and store them in the same folder.
 
 Open the lokqlDx application and use the "File->Open Workspace" menu to load the *quickstart* workspace.
+
+
+## Confidence check 
 
 After loading the application, you should see something like this...
 ![image](https://github.com/user-attachments/assets/b25d3829-9d70-46a6-a9e7-1889fc1ee8dd)
