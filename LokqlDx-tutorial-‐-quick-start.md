@@ -5,7 +5,12 @@ This tutorial is intended to show you the very basics of loading, querying and a
 ## Loading the example workspace
 
 ### If you installed lokqldx via  setup.exe 
-You can find the tutorials by searching for "Lokqldx Tutorials Folder" 
+
+Use File->Workspace and open the "lokqldx-tutorials" folder
+
+<img width="445" height="232" alt="image" src="https://github.com/user-attachments/assets/bcfa2241-fed4-4133-aa14-6fddef9f947a" />
+
+Alternatively you can find the tutorials by searching for "Lokqldx Tutorials Folder" 
 <img width="765" height="497" alt="image" src="https://github.com/user-attachments/assets/a1e3e97a-486b-4635-88ea-d41c27be3fa1" />
 
 Open the folder and double-click on the *quickstart* file: 
