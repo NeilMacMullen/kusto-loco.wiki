@@ -10,7 +10,7 @@
 - **ALT-Z** - Toggle word-wrap
 - **ALT-N** - Toggle line-numbers
 ***
-- **\[** - auto-completion on table-names
+- **&#91;** - auto-completion on table-names
 - **@** - auto-completion on column-names
 - **?** - auto-completion on KQL functions
 - **|** - auto-completion on KQL operators
