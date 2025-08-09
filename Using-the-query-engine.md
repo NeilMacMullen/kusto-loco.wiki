@@ -80,6 +80,20 @@ var context = new KustoQueryContext()
               .AddTablesFromDataSet(myDataSet);
 
 ```
+# Custom types
+
+Kusto can only work with the CLR types `int,long,decimal,float,double,string,DateTime,TimeSpan,Guid,JsonNode`.  If you wish to import DTOs that contain custom types, you can use the `KustoTypeConverter `class...
+
+```CSharp
+// assume dto contains a property of type Identifier which we wish to process as a string, 
+// and a property of type Configuration which we want to treat as a dynamic (JsonNode)
+var idConverter = new KustoTypeConverter<Identifier,string>(id=>id.ToString());
+var configConverter = new KustoTypeConverter<Configuration,JsonNode>(cfg=>JsonSerializer.Serialize(cfg));
+var context = new KustoQueryContext()
+                 .WrapDataIntoTable<MyDto>("data",dtos,[idConverter,configConverter]);
+```
+
+Note that the _default_ behaviour for unrecognised types with no registered converter is to convert them to strings using `ToString`
 
 # Working with query results
 
