@@ -67,6 +67,12 @@
 
   results                          shows the list of stored results
 
+  drop                             Removes the named table from the context,
+                                   freeing up memory.
+                                   Note that memory may not be released until
+                                   all stored query
+                                   results have been removed.
+
   addtable, csvdata                loads data from formatted inline text and
                                    adds a table
                                    The first line is assumed to be the header
