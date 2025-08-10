@@ -93,6 +93,12 @@ var context = new KustoQueryContext()
                  .WrapDataIntoTable<MyDto>("data",dtos,[idConverter,configConverter]);
 ```
 
+`KustoTypeConverter` can also acccept a `Func<string,TSource,TTarget>` in case you need to process properties differently according to their names:
+
+```CSharp
+var myConverter = new KustoTypeConverter<Configuration,string>((name,value)=>$"{name} is {value}");
+``` 
+
 Note that the _default_ behaviour for unrecognised types with no registered converter is to convert them to strings using `ToString`
 
 # Working with query results
