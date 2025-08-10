@@ -82,7 +82,7 @@ var context = new KustoQueryContext()
 ```
 # Custom types
 
-Kusto can only work with the CLR types `int,long,decimal,float,double,string,DateTime,TimeSpan,Guid,JsonNode`.  If you wish to import DTOs that contain custom types, you can use the `KustoTypeConverter `class...
+Kusto can only work with the CLR types `bool,int,long,decimal,float,double,string,DateTime,TimeSpan,Guid,JsonNode`.  If you wish to import DTOs that contain custom types, you can use the `KustoTypeConverter `class...
 
 ```CSharp
 // assume dto contains a property of type Identifier which we wish to process as a string, 
