@@ -303,6 +303,8 @@
 
   copilot                          start/run copilot
 
+  events                           Gets the event log
+
   help                             Display more information on a specific
                                    command.
 
