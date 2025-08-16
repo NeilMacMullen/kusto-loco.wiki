@@ -214,6 +214,13 @@ KustoQueryResult result = ParquetResultSerializer.Default.Deserialize(dto);
 
 Note that if the *query* contained a **render** operator, the transferred `KustoQueryResult` will contain the necessary `VisualisationState` required to perform a client-side render. 
 
+## Plugins and custom functions
+It's possible to extend the available set of KQL functions in the core engine as well as the set of commands provided by LokqlDx. See:
+
+- https://github.com/NeilMacMullen/kusto-loco/wiki/Adding-custom-functions
+- https://github.com/NeilMacMullen/kusto-loco/wiki/Creating-new-KQL-functions-via-plugins
+- https://github.com/NeilMacMullen/kusto-loco/wiki/Creating-new-LokqlDx-commands-via-plugins
+
 
 ## Code Samples
 
