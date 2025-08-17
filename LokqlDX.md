@@ -1,11 +1,16 @@
 
-LokqlDX is a simple cross-platform data explorer that can read data from a variety of file-formats, issue queries KQL, and render the results or save them back out to file. 
+LokqlDX is a simple cross-platform data explorer.
 
 A CLI equivalent (lokql) is available for scripting and automation.  
 
+The main features are:
+- Can act as a client for ADX clusters and Application-Insights instances
+- Can work with CSV,TSV,JSON,PARQUET,XLSX and text files
+- Able to work with large datasets (>50M rows) 
+- Built in charting support for rendering results.
+- Plugin mechanism to allow you to create your own commands or KQL functions
+
 ![image](https://github.com/user-attachments/assets/d155433d-1a1a-45cc-9182-e580e124f0e3)
-
-
 
 # Quick start
 
