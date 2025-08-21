@@ -191,6 +191,11 @@
                                    all stored query
                                    results have been removed.
 
+  rename                           Renames the named table
+
+  clip                             Loads lines from the clipboard to a column
+                                   called 'lines'
+
   addtable, csvdata                loads data from formatted inline text and
                                    adds a table
                                    The first line is assumed to be the header
