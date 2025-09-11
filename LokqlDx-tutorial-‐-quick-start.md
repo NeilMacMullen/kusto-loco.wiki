@@ -13,6 +13,8 @@ Use File->Workspace and open the "lokqldx-tutorials" folder in your documents fo
 Alternatively you can find the tutorials by searching for "Lokqldx Tutorials Folder" 
 <img width="765" height="497" alt="image" src="https://github.com/user-attachments/assets/a1e3e97a-486b-4635-88ea-d41c27be3fa1" />
 
+Or you can download them directly from the [Releases](https://github.com/NeilMacMullen/kusto-loco/releases) page.
+
 Open the folder and double-click on the *quickstart* file: 
 
 <img width="716" height="318" alt="image" src="https://github.com/user-attachments/assets/41417364-044d-428f-87a5-ed74fdc4e94c" />
