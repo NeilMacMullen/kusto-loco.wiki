@@ -6,7 +6,7 @@ This tutorial is intended to show you the very basics of loading, querying and a
 
 ### If you installed lokqldx via  setup.exe 
 
-Use File->Workspace and open the "lokqldx-tutorials" folder
+Use File->Workspace and open the "lokqldx-tutorials" folder in your documents folder
 
 <img width="445" height="232" alt="image" src="https://github.com/user-attachments/assets/bcfa2241-fed4-4133-aa14-6fddef9f947a" />
 
