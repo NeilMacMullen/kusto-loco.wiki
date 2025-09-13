@@ -29,4 +29,8 @@ The map control uses a convention-based approach to using the columns in the que
 
 The default map layer is "OpenStreetMap" but you can change this using the `map.defaultLayer` setting.
 
+## Examples
+
+See the chart-demo project in the tutorials folder.
+
 
