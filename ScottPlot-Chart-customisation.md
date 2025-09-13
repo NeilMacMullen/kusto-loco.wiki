@@ -34,3 +34,9 @@ Note these settings may cause rendering artefacts
 - `scottplot.axes.left.ticklabelstyle.rotation`
 - `scottplot.axes.bottom.ticklabelstyle.fontsize`
 - `scottplot.axes.left.ticklabelstyle.fontsize`
+
+## Examples
+
+See the chart-demo project in the tutorials folder.
+
+
