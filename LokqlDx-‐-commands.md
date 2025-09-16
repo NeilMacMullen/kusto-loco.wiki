@@ -270,6 +270,33 @@
                                    traces | order by timestamp | take 100
                                    
 
+  arg                              Runs a query against ARG (Azure Resource
+                                   Graph).
+                                   The subscriptionId is a guid
+                                   
+                                   Examples:
+                                   .set sub 12a....
+                                   .arg $sub
+                                   Resources
+                                   | summarize count() by type
+
+  loganalytics                     Runs a query against Log Analytics in Azure
+                                   Monitor.
+                                   The WorkspaceId is a guid
+                                   
+                                   Examples:
+                                   .set wkspc 12a....
+                                   .loganalytics $wkspc
+                                   AppTraces
+                                   | summarize count() by bin(timestamp, 1h)
+
+  defender                         Runs a query against Defender.
+                                   
+                                   Examples:
+                                   .defender
+                                   DeviceProcessEvents
+                                   | summarize count() by bin(Timestamp, 1h)
+
   echo                             writes the supplied text to the output
                                    window.  This can be useful when executing a
                                    series of
