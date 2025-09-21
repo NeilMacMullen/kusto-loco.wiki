@@ -239,20 +239,18 @@
                                    from the JSON View of the Insights resource
                                    in the Azure portal.
                                    
-                                   The timespan is a duration string which can
-                                   be in the format of '7d', '30d', '1h' etc.
-                                   If not specified, the default is 24 hours.
-                                   
-                                   The TenantId is the tenant-id of the
-                                   subscription that contains the application
-                                   insights instance.
+                                   The ResourceId can be prefixed with a
+                                   tenantId and colon.
                                    This is optional but may be required if you
                                    have multiple tenants or if the application
                                    insights
                                    instance is in a different tenant than the
                                    one you are currently logged into.
-                                   The tenant id can be specified as a prefix to
-                                   the resourceId separated with a colon.
+                                   
+                                   The timespan is a duration string which can
+                                   be in the format of '7d', '30d', '1h' etc.
+                                   If not specified, the default is 24 hours.
+                                   
                                    
                                    Examples:
                                    .set appservice /subscriptions/12a....
@@ -272,7 +270,8 @@
 
   arg                              Runs a query against ARG (Azure Resource
                                    Graph).
-                                   The subscriptionId is a guid
+                                   The subscriptionId is a guid, optionally
+                                   prefixed a tenandID and colon
                                    
                                    Examples:
                                    .set sub 12a....
@@ -282,15 +281,18 @@
 
   loganalytics                     Runs a query against Log Analytics in Azure
                                    Monitor.
-                                   The WorkspaceId is a guid
+                                   The WorkspaceId is a guid and can optionally
+                                   be prefixed by a tenantID and colon
                                    
                                    Examples:
                                    .set wkspc 12a....
-                                   .loganalytics $wkspc
+                                   .loganalytics $tenantId:$wkspc
                                    AppTraces
                                    | summarize count() by bin(timestamp, 1h)
 
   defender                         Runs a query against Defender.
+                                   A tenantID can optionally be provided as the
+                                   first argument
                                    
                                    Examples:
                                    .defender
