@@ -13,7 +13,6 @@ SecurityResources
 
 ## command format
 **.defender** accepts an _optional_ tenant id
- will display a list of columns appropriate for that table.
 
 ## Rendering 
 
