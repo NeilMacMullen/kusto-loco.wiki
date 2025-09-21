@@ -15,25 +15,29 @@ Frequently-used settings can be assigned in the workspace or application startup
 
 Collections of settings can be invoked together by placing them in a macro...
 
-```
-#defines a macro that sets a common chart style
+```kql
+# defines a macro that sets a common chart style
 .define mychart
 .set scottplot.palette amber
 .set scottplot.legend "upperright horizontal"
 .end
 
 #invoke the macro to change style
-.macro mychart
+.mychart
 ```
 
 ## Listing settings
 The `.settings` command can be used to display all current settings.
 
 ## Environment variables
-Environment variables are automatically imported as settings and are prefixed with "env.".  
+Environment variables are automatically imported as settings and are prefixed with "env.".  E.g. 
+
+```KQL
+print "$env.COMPUTERNAME"
+```
 
 ## Macros
-Macros are defined using the `.define` and `.end` keywords and are invoked using `.macro`.  Macros can accept arguments.  For example:
+Macros are defined using the `.define` and `.end` keywords and are invoked using the `.macro` command or simply using the name of the macro prefixed with a period.  Macros can accept arguments.  For example:
 
 ```KQL
 
@@ -53,5 +57,8 @@ A,B
 3,x
 
 #run the macro
-.macro dups testdata B
+.dups testdata B
 ```
+Macros are automatically added to intellisense and comments can be provided above them for help text..
+
+<img width="559" height="340" alt="image" src="https://github.com/user-attachments/assets/5321a873-6060-4029-9b70-fc0ca3ed08e3" />
