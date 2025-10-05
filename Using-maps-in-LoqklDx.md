@@ -29,6 +29,28 @@ The map control uses a convention-based approach to using the columns in the que
 
 The default map layer is "OpenStreetMap" but you can change this using the `map.defaultLayer` setting.
 
+
+## Heatmaps
+
+A special function `heatmap_color` is provided to allow coloring of items based on a continual color.  The method returns a color in the form "#RRGBB" and accepts parameters 
+- *type* : one of 'grayscale','gradient' or 'hue'
+- *min* : the minimum value of the range
+- *max* : the maximum value of the range
+- *value* : the value for which the color should be calculated 
+
+```kql
+# assuming a table called "data" with lat,lng,value
+let min = toscalar(data | summarize min(value));
+let max = toscalar(data | summarize max(value));
+data
+| extend pinFill = heatmap_color("hue",min,max,value)
+| extend pinScale=0.1
+| order by value asc
+| render scatterchart with (kind=map)
+```
+<img width="1314" height="642" alt="image" src="https://github.com/user-attachments/assets/af36b45f-f3e0-4b11-a2e4-91a31a035442" />
+
+
 ## Examples
 
 See the chart-demo project in the tutorials folder.
