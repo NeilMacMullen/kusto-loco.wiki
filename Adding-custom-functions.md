@@ -16,7 +16,7 @@ Add a dependency to SourceGeneration
    <ProjectReference Include="..\SourceGeneration\SourceGeneration.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 ```
 
-Add a nuget ref to Kusto Language 
+Add nuget refs to Kusto Language and KustoLoco.Core
 
 Add one or more "Impl" methods inside the Function class
 
