@@ -24,6 +24,7 @@ The map control uses a convention-based approach to using the columns in the que
 - **index,timestamp** - if either of these two columns are present, lines will be drawn between pins to show route.  Note that currently no ordering is done on this column by the map control so you should ensure the rows in your result are already ordered correctly.  The line color is set using the `map.line.pen.color` setting and the default value is `0000ff`
 - **series** - if lines are being drawn then defining a **series** column ensures that paths are grouped by series.  
 - **tooltip** - allows a tooltip to be placed over pins. Use `extend tooltip=strcat(line1,"\n",line2)` for multi-line tooltips
+- **label** - allows a label to be placed next to pins.  Multi-line labels are supported if "\n" is included in the label text.
 
 ## Map layers
 
