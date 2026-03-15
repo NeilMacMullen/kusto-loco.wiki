@@ -1,9 +1,6 @@
  
 *Note that all commands are prefixed with a period - eg* .load.
 ```
-/home/runner/.nuget/packages/microsoft.sourcelink.common/10.0.102/build/Microsoft.SourceLink.Common.targets(56,5): warning : Source control information is not available - the generated source link is empty. [/home/runner/work/kusto-loco/kusto-loco/repo/applications/lokql/lokql.csproj]
-lokql 1.0.0+808df7a9da95092776d9efcf5739725e836d8343
-Copyright (C) 2026 lokql
 
   load, ld                         loads a data file.  Supported formats are
                                    csv, tsv, json, parquet and text.
