@@ -4,9 +4,11 @@ Lokqldx supports a Copilot view (View->Open Copilot)
 
 The following settings should be set (other models are supported but not tested)
 
+```
 .set copilot.apikey sk-ant-...........................................................
 .set copilot.model claude-sonnet-4-20250514
 .set copilot.type Anthropic
+```
 
 # Use 
 
