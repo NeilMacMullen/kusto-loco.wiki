@@ -15,23 +15,38 @@
                                     .load c:\temp\data.csv
                                     .load d.parquet data2
 
-  save, sv                         save results to file.
-                                   Supported formats are
-                                   csv,tsv,parquet.json,text
-                                   If the path is not rooted, the file is stored
-                                   in kusto.datapath
-                                   If the name of the result is not specified,
-                                   the most recent result is saved.
+  save, sv                         saves query results to a file
+                                   Supported formats: csv, tsv, parquet, json,
+                                   text
+                                   If the path is not absolute, the file is
+                                   stored in kusto.datapath.
+                                   If no result name is specified, the most
+                                   recent result is saved.
                                    Examples:
-                                     .save c:\temp\data.csv #saves the most
-                                     recent result to a csv file
-                                     .save d.parquet abc    #saves a named
-                                     result called 'abc' to a parquet file
-                                   
+                                     .save c:\temp\data.csv           # Save
+                                     most recent result to CSV
+                                     .save data.parquet myResult      # Save
+                                     named result 'myResult' to parquet
+                                     .save output.csv --no-header     # Save
+                                     without column headers
 
-  results                          shows the list of stored results
+  results                          displays a list of all stored query results
+                                   Shows result name, timestamp, row count, and
+                                   column count.
+                                   Use with .materialize to convert a stored
+                                   result back to a table.
+                                   Example:
+                                     .results           # List all stored query
+                                     results
 
-  fileFormats, fmts                list supported file formats for save/load
+  fileFormats, fmts                lists all supported file formats for loading
+                                   and saving data
+                                   Displays format name, description, and
+                                   supported file extensions.
+                                   Examples:
+                                     .fileformats       # Show all supported
+                                     formats
+                                     .fmts              # Same using alias
 
   startreport                      starts building a report
                                    Currently only the pptx format is supported
@@ -77,12 +92,30 @@
                                    contains them, with an optional prefix.
                                    
 
-  render, ren                      render last results as html and opens with
-                                   browser
+  render, ren                      renders the last query result as HTML and
+                                   opens in browser
+                                   Generates an interactive HTML visualization
+                                   of your data.
+                                   Examples:
+                                     .render                        # Render to
+                                     temp file and open in browser
+                                     .render output.html            # Render to
+                                     specific file and open
+                                     .render report.html --saveOnly # Save
+                                     without opening browser
 
   display, d                       change the output format
 
-  run, script, r                   run a script
+  run, script, r                   executes a script file containing KQL queries
+                                   and commands
+                                   Script files should have .dfr extension.
+                                   If path is not absolute, searches in
+                                   lokql.scriptpath directory.
+                                   Examples:
+                                     .run analysis.dfr       # Run script from
+                                     script path
+                                     .run C:\scripts\load.dfr # Run from
+                                     absolute path
 
   savequery, sq                    save the previous query to a file so you can
                                    reuse it
@@ -163,15 +196,37 @@
                                      .set col LongName      #Allow queries to
                                      reference 'LongName' using $col
 
-  settings                         shows all entries in the settings table
-
-  knownsettings                    lists all setting definitions known to the
-                                   engine
+  cd                               sets the data directory path (kusto.datapath)
+                                   The data directory is used as the search path
+                                   for loading files.
                                    Examples:
-                                     .knownsettings         #show all known
+                                     .cd C:\mydata
+                                     .cd D:\work\project1
+
+  settings                         displays all current settings and their
+                                   values
+                                   Returns results as a table named '_settings'
+                                   for further querying.
+                                   Settings control engine behavior and can be
+                                   used as variables.
+                                   Examples:
+                                     .settings              # Show all settings
+                                     .settings csv          # Show only settings
+                                     containing 'csv'
+
+  knownsettings                    displays all registered setting definitions
+                                   with descriptions
+                                   Shows setting name, description, default
+                                   value, and type.
+                                   Returns results as table '_knownSettings' for
+                                   further querying.
+                                   Examples:
+                                     .knownsettings         # Show all known
                                      settings
-                                     .knownsettings csv     #show known settings
-                                     that related to csv processing
+                                     .knownsettings csv     # Show CSV-related
+                                     settings only
+                                     .knownsettings kusto   # Show kusto.*
+                                     settings
 
   push                             names and stores the previous result so that
                                    it can be used later without rerunning the
@@ -191,7 +246,13 @@
                                    all stored query
                                    results have been removed.
 
-  rename                           Renames the named table
+  rename                           renames an existing table in the query
+                                   context
+                                   Examples:
+                                     .rename oldName newName    # Rename table
+                                     'oldName' to 'newName'
+                                     .rename ['old name'] t     # Rename table
+                                     with spaces to simple name
 
   clip                             Loads lines from the clipboard to a column
                                    called 'lines'
@@ -214,15 +275,33 @@
 
   listtables, ls, tables           Lists all available tables
 
-  materialize, materialise, mat    saves a result back into the context as a
-                                   table
+  lsfiles, dir, listfiles          Lists data files in a directory with their
+                                   metadata
+                                   By default lists files in the current
+                                   kusto.datapath directory.
+                                   Supports wildcards (* and ?) in the file
+                                   pattern.
                                    Examples:
-                                     .materialize t                #
-                                     materializes the last result as a table
-                                     called 't'
-                                     .materialize t storedResult   #
-                                     materializes a stored result as a table
-                                     called 't'
+                                     .lsfiles                    # List all
+                                     files in kusto.datapath
+                                     .lsfiles C:\data            # List all
+                                     files in C:\data
+                                     .lsfiles C:\data\*.csv      # List all CSV
+                                     files in C:\data
+                                     .lsfiles *.parquet          # List all
+                                     parquet files in kusto.datapath
+
+  materialize, materialise, mat    converts a query result into a permanent
+                                   table in the context
+                                   Allows you to reuse query results in
+                                   subsequent queries.
+                                   Examples:
+                                     .materialize newTable              # Create
+                                     table from last result
+                                     .materialize t myStoredResult      # Create
+                                     table from named result
+                                     .mat summary                       # Same
+                                     using alias
                                      
 
   synonym, syn, alias              Allows a table to be referred to using an
@@ -299,13 +378,12 @@
                                    DeviceProcessEvents
                                    | summarize count() by bin(Timestamp, 1h)
 
-  echo                             writes the supplied text to the output
-                                   window.  This can be useful when executing a
-                                   series of
-                                   long-running operations.
-                                   
+  echo                             writes text to the output console
+                                   Useful for logging progress in scripts or
+                                   during long-running operations.
                                    Examples:
-                                     echo "starting long-running query"
+                                     .echo Starting data analysis
+                                     .echo Loading tables...
                                    
 
   pivotRowsToColumns               pivots values in a column into new column
