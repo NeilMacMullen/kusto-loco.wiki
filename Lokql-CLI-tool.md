@@ -225,7 +225,7 @@ lokql convert -i data.json -o data.csv
 Create a parameterized script `filtered-analysis.kql`:
 ```kql
 products 
-| where Category == arg0
+| where Category == '$arg0'
 | summarize count() by SubCategory
 ```
 
@@ -312,8 +312,8 @@ lokql run -f query.kql --args 2024 Electronics
 In query:
 ```kql
 sales 
-| where Year == toint(arg0)
-| where Category == arg1
+| where Year == toint($arg0)
+| where Category == '$arg1'
 ```
 
 ### File Path Handling
