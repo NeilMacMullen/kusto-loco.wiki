@@ -440,6 +440,27 @@
                                       "C:\Users\User\Downloads\dbip-city-lite-20
                                       26-08.csv.gz"
 
+  exec, execute                    Executes the following block of text as a
+                                   separate process and display the output.
+                                   Normally the CMD.EXE shell is used but
+                                   PWSH.EXE can be used using the -p option.
+                                   The command can be run in a windows terminal
+                                   tab using the -t option
+                                   Examples:
+                                     .exec
+                                      echo "hello KQL"
+                                   
+                                     .exec -p -t  # powershell script run in new
+                                     windows terminal
+                                      Get-Process | Where-Object {$_.CPU -gt 10}
+                                      
+                                      
+                                     .set procname msedge #pass in a parameter
+                                     .exec -p -t
+                                      Get-Process | Where-Object {$_.ProcessName
+                                      -eq "$procname"}
+                                      
+
   help                             Display more information on a specific
                                    command.
 
