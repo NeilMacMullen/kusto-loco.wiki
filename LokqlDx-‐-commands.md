@@ -423,6 +423,23 @@
 
   exit, quit                       Exit application
 
+  loadgeoip                        Loads a geo-ip database to allow the
+                                   geo_info_from_ip_address to return valid
+                                   info.
+                                   If no filename is supplied, the in-built
+                                   country-level data is used.
+                                   Files may be csv or csv.gz and are provided
+                                   by https://db-ip.com
+                                   under the Creative Commons Attribution 4.0
+                                   International License (CC-BY-4.0).
+                                   
+                                   Examples:
+                                      .loadgeoip
+                                      .loadgeoip default
+                                      .loadgeoip
+                                      "C:\Users\User\Downloads\dbip-city-lite-20
+                                      26-08.csv.gz"
+
   help                             Display more information on a specific
                                    command.
 
