@@ -424,8 +424,8 @@
   exit, quit                       Exit application
 
   loadgeoip                        Loads a geo-ip database to allow the
-                                   geo_info_from_ip_address to return valid
-                                   info.
+                                   geo_info_from_ip_address command to return
+                                   valid info.
                                    If no filename is supplied, the in-built
                                    country-level data is used.
                                    Files may be csv or csv.gz and are provided
@@ -439,6 +439,38 @@
                                       .loadgeoip
                                       "C:\Users\User\Downloads\dbip-city-lite-20
                                       26-08.csv.gz"
+
+  loaduseragents                   Loads a user-agent database to allow the
+                                   parse_user_agent command to return valid
+                                   info.
+                                   If no filename is supplied, the in-built
+                                   database is used.  This is taken from
+                                   https://github.com/ua-parser/uap-core/blob/ma
+                                   ster/regexes.yaml
+                                   
+                                   Copyright ua-parser contributors.
+                                   Licensed under the Apache License, Version
+                                   2.0 (the "License");
+                                   you may not use this file except in
+                                   compliance with the License.
+                                   You may obtain a copy of the License at
+                                       https://www.apache.org/licenses/LICENSE-2
+                                       .0
+                                   Unless required by applicable law or agreed
+                                   to in writing, software distributed under
+                                   the License is distributed on an "AS IS"
+                                   BASIS, WITHOUT WARRANTIES OR CONDITIONS OF
+                                   ANY
+                                   KIND, either express or implied. See the
+                                   License for the specific language governing
+                                   permissions and limitations under the
+                                   License.
+                                   
+                                   Examples:
+                                      .loaduseragents
+                                      .loaduseragents default
+                                      .loaduseragents
+                                      "C:\Users\User\Downloads\regexes.yaml"
 
   exec, execute                    Executes the following block of text as a
                                    separate process and display the output.
