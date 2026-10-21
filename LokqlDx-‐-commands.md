@@ -304,6 +304,21 @@
                                      using alias
                                      
 
+  makedatatable, mkdt              creates a KQL datatable expression from a
+                                   query result
+                                   The expression is written to the output
+                                   window and can optionally be saved or copied.
+                                   Examples:
+                                     .makedatatable                     #
+                                     datatable from last result
+                                     .makedatatable myResult            #
+                                     datatable from named result
+                                     .makedatatable --file dt.kql       # also
+                                     save to a file
+                                     .makedatatable --clip              # also
+                                     copy to clipboard
+                                     
+
   synonym, syn, alias              Allows a table to be referred to using an
                                    alternate name
                                    Examples:
