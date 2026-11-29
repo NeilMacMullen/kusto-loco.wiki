@@ -1,7 +1,6 @@
  
 *Note that all commands are prefixed with a period - eg* .load.
 ```
-
   load, ld                         loads a data file.  Supported formats are
                                    csv, tsv, json, parquet and text.
                                    The table name defaults to the file name.
